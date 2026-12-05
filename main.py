@@ -10,6 +10,7 @@ MAKEFUN_OUTPUT_DIR when set, otherwise a directory under the system
 temporary directory.
 """
 
+import hashlib
 import os
 import shutil
 import sys
@@ -29,6 +30,15 @@ def pick_output_dir() -> Path:
     return Path(base) / "news-image-20261204-acct058-out"
 
 
+def sha256_of(path: Path) -> str:
+    """Hex digest of a file, read in chunks."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def run() -> int:
     if not IMAGE.is_file():
         print("entry.png is missing beside main.py", file=sys.stderr)
@@ -44,6 +54,9 @@ def run() -> int:
             "copy failed: wrote %d bytes, expected %d" % (written, expected),
             file=sys.stderr,
         )
+        return 1
+    if sha256_of(target) != sha256_of(IMAGE):
+        print("copy failed: checksum mismatch", file=sys.stderr)
         return 1
     print("wrote entry.png (%d bytes) to %s" % (written, target))
     return 0
