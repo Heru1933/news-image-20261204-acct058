@@ -1,5 +1,11 @@
 # The World on One Day — Friday 4 December 2026
 
+[![make.fun](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/c/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/Heru1933/news-image-20261204-acct058/rank.svg)](https://make.fun/c/news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/Heru1933/news-image-20261204-acct058/reward.svg)](https://make.fun/c/news-image-20261204)
+
+Bounty page: [make.fun/news-image-20261204](https://make.fun/bounty/news-image-20261204)
+
 A one-page newspaper image: **42 stories** from Friday 4 December 2026
 (UTC), 15 with drawn illustrations and 27 in brief.
 
